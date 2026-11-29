@@ -375,21 +375,39 @@ h3::after {
 .item-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   margin-bottom: 0.8rem;
   flex-wrap: wrap;
+  gap: 0.35rem 1rem;
 }
 
-.education-title-group {
+.item-meta {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.education-layout {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 1.15rem;
+}
+
+.education-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.education-details .item-header {
+  margin-bottom: 0.35rem;
 }
 
 .uaa-logo {
-  width: 80px;
+  width: 76px;
   height: auto;
   border-radius: 8px;
+  flex-shrink: 0;
   transition: transform 0.3s ease;
 }
 
@@ -422,6 +440,11 @@ ul.tasks li::before {
   left: 0;
   color: var(--accent-2);
   font-weight: bold;
+}
+
+.project-ref {
+  margin-top: 0.4rem;
+  padding-left: 1.5rem;
 }
 
 .project-link {
@@ -668,6 +691,12 @@ body::after {
 @page {
   size: letter;
   margin: 12mm;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
 }
 
 @media print {
@@ -687,8 +716,8 @@ body::after {
     background: #ffffff !important;
     background-color: #ffffff !important;
     color: #0f172a !important;
-    font-size: 10pt !important;
-    line-height: 1.5 !important;
+    font-size: 9.8pt !important;
+    line-height: 1.46 !important;
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
@@ -737,13 +766,13 @@ body::after {
     animation-timeline: auto !important;
   }
 
-  /* Compact CV Header */
+  /* Editorial Monochrome CV Header */
   .hero {
     min-height: 0 !important;
     display: block !important;
-    padding: 0 0 9pt 0 !important;
-    margin-bottom: 11pt !important;
-    border-bottom: 1.5pt solid #1e293b !important;
+    padding: 0 0 10pt 0 !important;
+    margin-bottom: 12pt !important;
+    border-bottom: 1.75pt solid #0f172a !important;
     text-align: left !important;
     background: #ffffff !important;
     overflow: visible !important;
@@ -764,23 +793,24 @@ body::after {
   }
 
   .profile-img-ring {
-    width: 60pt !important;
-    height: 60pt !important;
-    background: none !important;
-    border: 1px solid #94a3b8 !important;
-    padding: 0 !important;
+    width: 62pt !important;
+    height: 62pt !important;
+    background: #ffffff !important;
+    border: 1.5pt solid #475569 !important;
+    padding: 2pt !important;
   }
 
   .profile-img {
-    width: 58pt !important;
-    height: 58pt !important;
+    width: 100% !important;
+    height: 100% !important;
     border: none !important;
   }
 
   .hero h1 {
-    font-size: 19pt !important;
-    line-height: 1.14 !important;
+    font-size: 19.5pt !important;
+    line-height: 1.12 !important;
     margin-bottom: 2.5pt !important;
+    letter-spacing: -0.025em !important;
     background: none !important;
     -webkit-background-clip: border-box !important;
     -webkit-text-fill-color: #0f172a !important;
@@ -788,11 +818,11 @@ body::after {
   }
 
   .hero h2 {
-    font-size: 10pt !important;
+    font-size: 9.6pt !important;
     font-weight: 600 !important;
     color: #334155 !important;
-    margin-bottom: 5pt !important;
-    letter-spacing: 0.04em !important;
+    margin-bottom: 5.5pt !important;
+    letter-spacing: 0.06em !important;
   }
 
   .contact-links {
@@ -800,7 +830,7 @@ body::after {
     align-items: center !important;
     flex-wrap: wrap !important;
     justify-content: flex-start !important;
-    gap: 3pt 11pt !important;
+    gap: 3pt 12pt !important;
   }
 
   .contact-links a,
@@ -813,7 +843,7 @@ body::after {
     border-radius: 0 !important;
     background: transparent !important;
     color: #1e293b !important;
-    font-size: 8.6pt !important;
+    font-size: 8.5pt !important;
     font-weight: 500 !important;
     text-decoration: none !important;
     width: auto !important;
@@ -823,11 +853,11 @@ body::after {
   .contact-links a i,
   .contact-links .contact-location i {
     margin-right: 0 !important;
-    font-size: 8.2pt !important;
-    color: #475569 !important;
+    font-size: 8pt !important;
+    color: #334155 !important;
   }
 
-  /* Spacious CV Body & Sections */
+  /* Monochrome CV Body & Sections */
   .container {
     max-width: 100% !important;
     width: 100% !important;
@@ -840,7 +870,7 @@ body::after {
     border: none !important;
     border-radius: 0 !important;
     padding: 0 !important;
-    margin-bottom: 11pt !important;
+    margin-bottom: 11.5pt !important;
     overflow: visible !important;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -852,42 +882,73 @@ body::after {
 
   .card p {
     color: #1e293b !important;
-    font-size: 9.5pt !important;
-    line-height: 1.44 !important;
+    font-size: 9.2pt !important;
+    line-height: 1.46 !important;
+    text-wrap: pretty;
   }
 
   h3 {
-    font-size: 10.4pt !important;
-    font-weight: 700 !important;
+    font-size: 10pt !important;
+    font-weight: 800 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.04em !important;
+    letter-spacing: 0.08em !important;
     color: #0f172a !important;
     padding-bottom: 3pt !important;
-    margin-bottom: 6pt !important;
-    border-bottom: 1px solid #94a3b8 !important;
+    margin-bottom: 7pt !important;
+    border-bottom: 1.25pt solid #334155 !important;
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  .skills-grid {
-    gap: 4pt 5.5pt !important;
+  /* Categorized Skills Matrix (Print Only) */
+  .skills-matrix.print-only {
+    display: grid !important;
+    gap: 4.5pt !important;
   }
 
-  .skill-tag {
-    background: #f8fafc !important;
-    color: #0f172a !important;
-    border: 1px solid #94a3b8 !important;
-    border-radius: 4pt !important;
-    padding: 2.5pt 7pt !important;
+  .skill-group {
+    display: grid !important;
+    grid-template-columns: 128pt 1fr !important;
+    gap: 8pt !important;
+    align-items: baseline !important;
+    padding: 3.5pt 0 !important;
+    border-bottom: 0.5pt solid #e2e8f0 !important;
+  }
+
+  .skill-group:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
+
+  .skill-group-label {
     font-size: 8.4pt !important;
-    line-height: 1.28 !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
   }
 
+  .skill-group-items {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 3pt 4.5pt !important;
+  }
+
+  .skill-pill {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    border: 1px solid #94a3b8 !important;
+    border-radius: 3pt !important;
+    padding: 1.5pt 6pt !important;
+    font-size: 8.2pt !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Experience & Education */
   .experience-item,
   .education-item {
-    margin-bottom: 8pt !important;
+    margin-bottom: 8.5pt !important;
     padding-left: 9pt !important;
-    border-left: 1.5pt solid #94a3b8 !important;
+    border-left: 1.5pt solid #475569 !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -899,49 +960,98 @@ body::after {
 
   .item-header {
     flex-direction: row !important;
+    justify-content: space-between !important;
     align-items: baseline !important;
-    margin-bottom: 3pt !important;
+    margin-bottom: 2.5pt !important;
     gap: 8pt !important;
   }
 
   .item-title {
-    font-size: 10pt !important;
+    font-size: 9.8pt !important;
+    font-weight: 700 !important;
     color: #0f172a !important;
   }
 
-  .education-title-group {
-    gap: 9pt !important;
+  .item-meta {
+    font-size: 8.4pt !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    white-space: nowrap !important;
+  }
+
+  .education-layout {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11pt !important;
+  }
+
+  .education-details .item-header {
+    margin-bottom: 1.5pt !important;
   }
 
   .uaa-logo {
-    width: 38pt !important;
+    width: 44pt !important;
     border-radius: 3pt !important;
-    filter: none !important;
+    filter: grayscale(100%) contrast(1.15) !important;
   }
 
   .education-meta {
     font-size: 8.6pt !important;
+    font-weight: 500 !important;
     color: #475569 !important;
-    margin-top: 2pt !important;
+    margin-top: 1pt !important;
   }
 
   ul.tasks li {
-    font-size: 9.2pt !important;
-    line-height: 1.4 !important;
+    font-size: 9.1pt !important;
+    line-height: 1.38 !important;
     margin-bottom: 2pt !important;
     padding-left: 10pt !important;
     color: #1e293b !important;
+    text-wrap: pretty;
   }
 
   ul.tasks li::before {
-    color: #334155 !important;
+    content: "▪" !important;
+    color: #0f172a !important;
+    font-size: 8pt !important;
+  }
+
+  .project-ref {
+    margin-top: 2pt !important;
+    padding-left: 10pt !important;
   }
 
   .project-link {
-    color: #1e293b !important;
-    font-size: 8.6pt !important;
+    color: #334155 !important;
+    font-size: 8.4pt !important;
     font-weight: 500 !important;
     text-decoration: none !important;
+  }
+
+  /* Inline Linear Hobbies (No Heavy Pills) */
+  .hobbies-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 2pt 0 !important;
+  }
+
+  .hobbies-grid .skill-tag {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    font-size: 9pt !important;
+    font-weight: 400 !important;
+    color: #1e293b !important;
+    line-height: 1.4 !important;
+  }
+
+  .hobbies-grid .skill-tag:not(:last-child)::after {
+    content: "·";
+    margin: 0 7pt;
+    color: #64748b;
+    font-weight: 700;
   }
 
   ::-webkit-scrollbar {
