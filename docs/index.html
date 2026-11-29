@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light">
     <title>Yahir Guevara | Portafolio Profesional</title>
     <meta name="description" content="Portafolio profesional de Yahir Guevara Cardona — Ingeniero en Sistemas especializado en desarrollo web, automatización y resolución de problemas técnicos.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,21 +15,47 @@
 </head>
 <body>
 
+    <button type="button" id="print-cv-btn" class="print-btn no-print" aria-label="Imprimir CV o guardar como PDF">
+        <i class="fa-solid fa-print" aria-hidden="true"></i>
+        <span>Imprimir CV / Guardar PDF</span>
+    </button>
+
     <header class="hero">
-        <canvas class="hero-particles" id="hero-particles" aria-hidden="true"></canvas>
+        <canvas class="hero-particles no-print" id="hero-particles" aria-hidden="true"></canvas>
         <div class="hero-content scroll-reveal fade-up">
             <div class="profile-img-container">
                 <div class="profile-img-ring">
                     <img src="yahir.png" alt="Foto de Yahir Guevara" class="profile-img">
                 </div>
             </div>
-            <h1>Yahir Guevara Cardona</h1>
-            <h2>Ingeniería en Sistemas</h2>
-            <div class="contact-links">
-                <a href="tel:+524493308858"><i class="fa-solid fa-phone"></i> 4493308858</a>
-                <a href="mailto:guevara.cardona.yahir@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
-                <a href="https://www.linkedin.com/in/guevara-cardona-yahir-529111372/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-                <a href="https://github.com/jefazo-isc/" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+            <div class="hero-info">
+                <h1>Yahir Guevara Cardona</h1>
+                <h2>Ingeniería en Sistemas</h2>
+                <div class="contact-links">
+                    <a href="tel:+524493308858">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <span>449 330 8858</span>
+                    </a>
+                    <a href="mailto:guevara.cardona.yahir@gmail.com">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span class="no-print">Email</span>
+                        <span class="print-only">guevara.cardona.yahir@gmail.com</span>
+                    </a>
+                    <span class="contact-location print-only">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        Aguascalientes, Ags., México
+                    </span>
+                    <a href="https://www.linkedin.com/in/guevara-cardona-yahir-529111372/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        <span class="no-print">LinkedIn</span>
+                        <span class="print-only">linkedin.com/in/guevara-cardona-yahir-529111372</span>
+                    </a>
+                    <a href="https://github.com/jefazo-isc/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span class="no-print">GitHub</span>
+                        <span class="print-only">github.com/jefazo-isc</span>
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -71,7 +97,7 @@
                 <ul class="tasks">
                     <li>Desarrollo backend y frontend, administración de bases de datos y refactorización de código para diversos proyectos de la agencia.</li>
                     <li>Programación e integración de funcionalidades web utilizando PHP, JavaScript y WordPress.</li>
-                    <li><a href="https://lightbox.mx" target="_blank" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver agencia Lightbox</a></li>
+                    <li><a href="https://lightbox.mx" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square no-print" aria-hidden="true"></i> <span class="no-print">Ver agencia Lightbox</span><span class="print-only">Agencia Lightbox: https://lightbox.mx</span></a></li>
                 </ul>
             </div>
 
@@ -82,7 +108,7 @@
                 <ul class="tasks">
                     <li>Desarrollo e implementación de plataforma e-commerce para la Cámara Nacional de Comercio.</li>
                     <li>Gestión de despliegue en servidores, módulos de registro de vendedores y configuración de pasarelas de pago (Stripe Connect).</li>
-                    <li><a href="https://canacoaguascalientes.org/marketplace/" target="_blank" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver plataforma CANACO</a></li>
+                    <li><a href="https://canacoaguascalientes.org/marketplace/" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square no-print" aria-hidden="true"></i> <span class="no-print">Ver plataforma CANACO</span><span class="print-only">Plataforma CANACO: https://canacoaguascalientes.org/marketplace/</span></a></li>
                 </ul>
             </div>
 

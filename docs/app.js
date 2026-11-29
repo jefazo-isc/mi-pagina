@@ -274,6 +274,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ============================================================
+       PRINT CV BUTTON
+       ============================================================ */
+    const printCvBtn = document.getElementById('print-cv-btn');
+    if (printCvBtn) {
+        printCvBtn.addEventListener('click', () => {
+            window.print();
+        });
+    }
+
+    /* ============================================================
        SMOOTH HOVER GLOW TRACKING ON CARDS
        ============================================================ */
     if (!prefersReducedMotion) {
@@ -286,7 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const y = e.clientY - rect.top;
                 card.style.setProperty(
                     'background',
-                    `radial-gradient(600px circle at ${x}px ${y}px, rgba(99, 102, 241, 0.04), transparent 40%), rgba(255, 255, 255, 0.035)`
+                    `radial-gradient(600px circle at ${x}px ${y}px, rgba(79, 70, 229, 0.05), transparent 45%), var(--bg-surface)`
                 );
             });
 
